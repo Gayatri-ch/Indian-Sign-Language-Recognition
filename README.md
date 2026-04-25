@@ -5,7 +5,6 @@ A real-time hand gesture recognition system designed to translate Indian Sign La
 ## Features
 - **Local OpenCV Prediction**: Test and visualize the gesture recognition locally using `predict.py`.
 - **Flask Web Interface**: A sleek web interface that uses browser webcams and streams to a backend API for real-time predictions.
-- **Dynamic Sentence Building**: The system incorporates a temporal smoothing algorithm (majority voting) to accumulate stable letter predictions and construct valid sentences interactively using keyboard commands ('a' to add, 'Space' for spaces, 'c' to clear).
 - **Embedded Sign Manual**: A dynamically populated reference manual to help users mimic the correct gestures on camera.
 
 ## Project Structure
