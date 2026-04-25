@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GestureGuide</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Navbar with hamburger -->
+  <nav class="navbar">
+    <h1>GestureGuide</h1>
+    <button id="hamburger" class="hamburger">☰</button>
+  </nav>
+
+  <!-- Live Camera Feed Section -->
+  <section class="camera-section">
+    <div class="video-container">
+      <video id="webcam" autoplay playsinline></video>
+    </div>
+    <div class="controls">
+      <button id="startCamera">Start Camera</button>
+      <button id="stopCamera">Stop Camera</button>
+    </div>
+    <div class="prediction-box">
+      <h2>Detected Text:</h2>
+      <p id="predictedText">Waiting for gesture...</p>
+      
+      <br>
+      <h2>Sentence Formed:</h2>
+      <div id="sentenceText" style="min-height: 30px; border: 1px solid #ccc; padding: 10px; margin-bottom:10px; background-color:#fff;"></div>
+      <div class="controls" style="justify-content: flex-start; gap: 10px;">
+        <button id="addLetterBtn">Add Letter ('a')</button>
+        <button id="addSpaceBtn">Add Space (' ')</button>
+        <button id="clearBtn">Clear ('c')</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sidebar Popup (triggered by hamburger) -->
+  <div id="manualPopup" class="popup hidden">
+    <div class="popup-content">
+      <h2>Signs Manual</h2>
+      <div class="sign-grid">
+        {% for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+        <div class="sign-card" onclick="showSignPopup('{{ letter }}')">
+          <img src="{{ url_for('static', filename='images/' + letter + '.jpg') }}" alt="{{ letter }}">
+          <p>{{ letter }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Blur Background + Sign Popup -->
+  <div id="signModal" class="sign-modal hidden">
+    <div class="modal-content">
+      <img id="modalImage" src="" alt="Sign">
+      <h3 id="modalTitle"></h3>
+      <p class="learn-sign">How to make this sign: Use your fingers to form the shape of <span id="signLetter"></span>.</p>
+      <button onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
